@@ -26,7 +26,6 @@
     <div class="max-w-3xl mx-auto px-4 py-5">
       <div class="flex items-center justify-between gap-3">
         <div class="flex items-center gap-3 min-w-0">
-          <!-- CHỈ CÒN DUY NHẤT LOGO TRÒN NỀN TRẮNG, KHÔNG CÒN KHUNG VUÔNG BỌC NGOÀI -->
           <img src="logo.png" alt="Logo ABA" class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-white shadow-md flex-shrink-0 object-contain">
           
           <div class="min-w-0">
@@ -85,6 +84,7 @@
             </div>
           </div>
         </div>
+
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
             <div class="flex items-center justify-between mb-1">
@@ -117,6 +117,14 @@
             </label>
             <input type="text" id="diaChi" required placeholder="Ghi đúng nội dung thường trú theo CCCD" class="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none auto-trim transition-all">
           </div>
+        </div>
+
+        <!-- PHƯỜNG NƠI Ở HIỆN TẠI (ÁP DỤNG CHO TẤT CẢ ĐỐI TƯỢNG) -->
+        <div>
+          <label class="block text-sm font-medium mb-1">
+            Phường nơi bạn đang ở hiện tại <span class="text-red-500">*</span>
+          </label>
+          <input type="text" id="noiO" required placeholder="Ví dụ: Cầu Giấy, Mai Dịch, Mễ Trì..." class="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none bg-white text-sm auto-trim transition-all">
         </div>
       </section>
 
@@ -155,37 +163,32 @@
             <input type="text" id="customRoleInput" placeholder="Nhập vị trí / nghề nghiệp cụ thể..." class="w-full px-3 py-2 border border-blue-400 bg-blue-50/40 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none auto-trim">
           </div>
 
-          <!-- KHUNG DÀNH RIÊNG CHO CTV (TỰ ĐỘNG HIỆN KHI CHỌN CTV) -->
-          <div id="ctvExtraBox" class="hidden mt-4 pt-3 border-t border-dashed border-slate-300 space-y-3 bg-blue-50/50 p-3.5 rounded-xl border border-blue-200">
-            <div>
-              <label class="block text-sm font-semibold text-blue-900 mb-1.5">Bạn sử dụng phương tiện gì? <span class="text-red-500">*</span></label>
-              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                <label class="flex items-center gap-2 p-2 bg-white border border-slate-200 rounded-lg cursor-pointer hover:bg-slate-50 transition">
-                  <input type="radio" name="phuongTien" value="Xe máy" class="text-blue-600">
-                  <span class="text-xs sm:text-sm">Xe máy</span>
-                </label>
-                <label class="flex items-center gap-2 p-2 bg-white border border-slate-200 rounded-lg cursor-pointer hover:bg-slate-50 transition">
-                  <input type="radio" name="phuongTien" value="Đi xe máy cùng bạn" class="text-blue-600">
-                  <span class="text-xs sm:text-sm">Đi xe máy cùng bạn</span>
-                </label>
-                <label class="flex items-center gap-2 p-2 bg-white border border-slate-200 rounded-lg cursor-pointer hover:bg-slate-50 transition">
-                  <input type="radio" name="phuongTien" value="Xe đạp" class="text-blue-600">
-                  <span class="text-xs sm:text-sm">Xe đạp</span>
-                </label>
-                <label class="flex items-center gap-2 p-2 bg-white border border-slate-200 rounded-lg cursor-pointer hover:bg-slate-50 transition">
-                  <input type="radio" name="phuongTien" value="Xe bus" class="text-blue-600">
-                  <span class="text-xs sm:text-sm">Xe bus</span>
-                </label>
-              </div>
-            </div>
-
-            <div>
-              <label class="block text-sm font-semibold text-blue-900 mb-1">Phường nơi bạn đang ở hiện tại <span class="text-red-500">*</span></label>
-              <input type="text" id="noiO" placeholder="Ví dụ: Cầu Giấy" class="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none bg-white text-sm auto-trim">
+          <!-- KHUNG HỎI PHƯƠNG TIỆN: CHỈ DÀNH CHO CTV VÀ KHÁC -->
+          <div id="vehicleBox" class="hidden mt-3.5 p-3.5 bg-blue-50/50 rounded-xl border border-blue-200 space-y-2">
+            <label class="block text-sm font-semibold text-blue-900 mb-1.5">Bạn sử dụng phương tiện gì? <span class="text-red-500">*</span></label>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              <label class="flex items-center gap-2 p-2 bg-white border border-slate-200 rounded-lg cursor-pointer hover:bg-slate-50 transition">
+                <input type="radio" name="phuongTien" value="Xe máy" class="text-blue-600">
+                <span class="text-xs sm:text-sm">Xe máy</span>
+              </label>
+              <label class="flex items-center gap-2 p-2 bg-white border border-slate-200 rounded-lg cursor-pointer hover:bg-slate-50 transition">
+                <input type="radio" name="phuongTien" value="Đi xe máy cùng bạn" class="text-blue-600">
+                <span class="text-xs sm:text-sm">Đi xe máy cùng bạn</span>
+              </label>
+              <label class="flex items-center gap-2 p-2 bg-white border border-slate-200 rounded-lg cursor-pointer hover:bg-slate-50 transition">
+                <input type="radio" name="phuongTien" value="Xe đạp" class="text-blue-600">
+                <span class="text-xs sm:text-sm">Xe đạp</span>
+              </label>
+              <label class="flex items-center gap-2 p-2 bg-white border border-slate-200 rounded-lg cursor-pointer hover:bg-slate-50 transition">
+                <input type="radio" name="phuongTien" value="Xe bus" class="text-blue-600">
+                <span class="text-xs sm:text-sm">Xe bus</span>
+              </label>
             </div>
           </div>
         </div>
-        <div>
+
+        <!-- MÃ SỐ THẺ HDV: CHỈ HIỂN THỊ KHI CHỌN HƯỚNG DẪN VIÊN -->
+        <div id="hdvCardBox">
           <label class="block text-sm font-medium mb-1">Mã số thẻ Hướng dẫn viên (nếu có)</label>
           <input type="text" id="maTheHDV" placeholder="Nhập mã số thẻ nếu có" class="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none auto-trim">
         </div>
@@ -210,93 +213,56 @@
               <option value="TMCP Bản Việt (BVBank)"></option>
               <option value="TMCP Bảo Việt (BaoViet Bank)"></option>
               <option value="TMCP Đầu tư và Phát triển Việt Nam (BIDV)"></option>
-              <option value="Đầu tư và Phát triển Campuchia (BIDC) - Chi nhánh Hà Nội"></option>
-              <option value="Đầu tư và Phát triển Campuchia (BIDC) - Chi nhánh TP. Hồ Chí Minh"></option>
-              <option value="BNK Busan - Chi nhánh TP. Hồ Chí Minh"></option>
-              <option value="Chính sách Xã hội (VBSP)"></option>
-              <option value="TNHH MTV CIMB Việt Nam (CIMB Bank)"></option>
               <option value="TMCP Công Thương Việt Nam (VietinBank)"></option>
-              <option value="Công thương Trung Quốc (ICBC) - Chi nhánh Hà Nội"></option>
-              <option value="CTBC Bank (China Trust Commercial Bank) - Chi nhánh TP. Hồ Chí Minh"></option>
-              <option value="TMCP Đại Chúng Việt Nam (PVcomBank)"></option>
-              <option value="TMCP Dầu Khí Toàn Cầu (GPBank)"></option>
-              <option value="TMCP Đông Nam Á (SeABank)"></option>
-              <option value="TMCP Hàng Hải Việt Nam (MSB)"></option>
-              <option value="Hợp tác xã Việt Nam (Co-opBank)"></option>
-              <option value="TNHH MTV Hong Leong Việt Nam (Hong Leong Bank)"></option>
-              <option value="TNHH MTV HSBC (Việt Nam)"></option>
-              <option value="iM Bank (DGB Bank) - Chi nhánh TP. Hồ Chí Minh"></option>
-              <option value="TNHH Indovina (IVB)"></option>
-              <option value="Industrial Bank of Korea (IBK) - Chi nhánh Hà Nội"></option>
-              <option value="Industrial Bank of Korea (IBK) - Chi nhánh TP. Hồ Chí Minh"></option>
-              <option value="Kasikornbank Public Company Limited (KBank) - Chi nhánh TP. Hồ Chí Minh"></option>
-              <option value="TMCP Kiên Long (Kienlongbank)"></option>
-              <option value="TMCP Kỹ Thương Việt Nam (Techcombank)"></option>
-              <option value="Liên doanh Việt - Nga (VRB)"></option>
-              <option value="TMCP Lộc Phát Việt Nam (LPBank)"></option>
-              <option value="Malayan Banking Berhad (Maybank) - Chi nhánh Hà Nội"></option>
-              <option value="Malayan Banking Berhad (Maybank) - Chi nhánh TP. Hồ Chí Minh"></option>
-              <option value="TMCP Nam Á (Nam A Bank)"></option>
-              <option value="TMCP Ngoại Thương Việt Nam (Vietcombank)"></option>
-              <option value="Oversea-Chinese Banking Corporation (OCBC) - Chi nhánh TP. Hồ Chí Minh"></option>
-              <option value="Phát triển Việt Nam (VDB)"></option>
-              <option value="TMCP Phát triển TP. Hồ Chí Minh (HDBank)"></option>
-              <option value="TMCP Phương Đông (OCB)"></option>
               <option value="TMCP Quân đội (MB)"></option>
-              <option value="TMCP Quốc Dân (NCB)"></option>
-              <option value="TMCP Quốc tế Việt Nam (VIB)"></option>
-              <option value="TMCP Sài Gòn (SCB)"></option>
-              <option value="TMCP Sài Gòn - Hà Nội (SHB)"></option>
-              <option value="TMCP Sài Gòn Công Thương (Saigonbank)"></option>
-              <option value="TMCP Sài Gòn Thương Tín (Sacombank)"></option>
-              <option value="TNHH MTV Shinhan Việt Nam (Shinhan Bank)"></option>
-              <option value="TNHH MTV Standard Chartered (Việt Nam)"></option>
-              <option value="TMCP Thịnh vượng và Phát triển (PGBank)"></option>
+              <option value="TMCP Kỹ Thương Việt Nam (Techcombank)"></option>
+              <option value="TMCP Ngoại Thương Việt Nam (Vietcombank)"></option>
               <option value="TMCP Tiên Phong (TPBank)"></option>
-              <option value="TNHH MTV United Overseas Bank (Việt Nam) (UOB)"></option>
-              <option value="VCB Digibank (Vietcombank)"></option>
-              <option value="TMCP Việt Á (VietABank)"></option>
-              <option value="TNHH MTV Việt Nam Hiện Đại (MBV)"></option>
               <option value="TMCP Việt Nam Thịnh Vượng (VPBank)"></option>
-              <option value="TMCP Việt Nam Thương Tín (Vietbank)"></option>
-              <option value="TNHH MTV Vikki (Vikki Bank)"></option>
-              <option value="TNHH MTV Woori Việt Nam (Woori Bank)"></option>
+              <option value="TMCP Sài Gòn Thương Tín (Sacombank)"></option>
+              <option value="TMCP Lộc Phát Việt Nam (LPBank)"></option>
+              <option value="TMCP Hàng Hải Việt Nam (MSB)"></option>
+              <option value="TMCP Sài Gòn - Hà Nội (SHB)"></option>
+              <option value="TMCP Quốc tế Việt Nam (VIB)"></option>
+              <option value="TMCP Nam Á (Nam A Bank)"></option>
+              <option value="TMCP Phương Đông (OCB)"></option>
+              <option value="TMCP Đông Nam Á (SeABank)"></option>
+              <option value="TMCP Kiên Long (Kienlongbank)"></option>
+              <option value="TMCP Quốc Dân (NCB)"></option>
+              <option value="TMCP Đại Chúng Việt Nam (PVcomBank)"></option>
+              <option value="TMCP Việt Á (VietABank)"></option>
               <option value="TMCP Xuất Nhập Khẩu Việt Nam (Eximbank)"></option>
+              <option value="TMCP Phát triển TP. Hồ Chí Minh (HDBank)"></option>
+              <option value="TNHH MTV Shinhan Việt Nam (Shinhan Bank)"></option>
+              <option value="TNHH MTV Woori Việt Nam (Woori Bank)"></option>
               <option value="Số Cake by VPBank"></option>
               <option value="Số Liobank by OCB"></option>
               <option value="Số Timo by BVBank"></option>
-              <option value="Số Ubank by VPBank"></option>
               <option value="Số Vikki (hợp tác cùng HDBank)"></option>
               <option value="Tổng Công ty Dịch vụ số Viettel (Viettel Money)"></option>
-              <option value="Trung tâm Dịch vụ Tài chính số VNPT (VNPT Money)"></option>
-              <option value="Ứng dụng số Umee by Kienlongbank"></option>
             </datalist>
           </div>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <!-- 1. CHỦ TÀI KHOẢN ĐÃ ĐƯỢC ĐƯA LÊN TRƯỚC -->
           <div>
             <label class="block text-sm font-medium mb-1">Chủ tài khoản (Không dấu) <span class="text-red-500">*</span></label>
             <input type="text" id="chuTaiKhoan" required placeholder="VIET HOA KHONG DAU" class="w-full px-3 py-2 border rounded-lg uppercase focus:ring-2 focus:ring-blue-500 focus:outline-none auto-trim">
           </div>
 
-          <!-- 2. SỐ TÀI KHOẢN KÈM ẢNH ĐẶT Ở PHÍA SAU -->
           <div>
             <label class="block text-sm font-medium mb-1">Số tài khoản <span class="text-red-500">*</span></label>
             <input type="text" id="soTaiKhoan" required placeholder="Nhập số tài khoản gốc" class="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none auto-trim">
             
-            <!-- KHUNG HƯỚNG DẪN KIỂM TRA STK GỐC KÈM ẢNH MINH HỌA -->
             <div class="mt-2.5 p-2.5 bg-amber-50 border border-amber-200 rounded-xl space-y-2">
               <div class="flex items-start gap-1.5 text-xs text-amber-900 font-medium leading-relaxed">
                 <i class="fa-solid fa-triangle-exclamation text-amber-600 mt-0.5 flex-shrink-0"></i>
                 <span>
                   <strong>Lưu ý khi STK là SĐT:</strong> ABA CTP theo lô nên bắt buộc nhập <strong>Số tài khoản gốc</strong> (đặc biệt là BIDV, VietinBank). 
-                  Nếu tài khoản của bạn là SĐT, hãy thử đặt lệnh chuyển tiền vào tài khoản đó, xem số tài khoản hay tên người nhận có bất kỳ <strong>dãy số nào khác như hình</strong> không. Nếu có, hãy nhập theo số mới xuất hiện.
+                  Nếu tài khoản của bạn là SĐT, hãy thử đặt lệnh chuyển tiền vào tài khoản đó để xem số tài khoản gốc xuất hiện.
                 </span>
               </div>
               
-              <!-- Ảnh minh họa thực tế -->
               <div class="rounded-lg overflow-hidden border border-amber-200 bg-white p-1 shadow-sm">
                 <img src="huong_dan_stk.png" alt="Minh họa lấy số tài khoản gốc" class="w-full object-contain rounded cursor-pointer hover:opacity-95 transition" onclick="openGuideImage(this.src)">
               </div>
@@ -306,14 +272,13 @@
         </div>
       </section>
 
-      <!-- 4. TẢI ẢNH CCCD 2 MẶT (CÓ ẢNH MẪU MINH HỌA) -->
+      <!-- 4. TẢI ẢNH CCCD 2 MẶT -->
       <section class="bg-white rounded-xl shadow-sm border border-slate-200 p-5 space-y-4">
         <h2 class="text-base font-semibold text-blue-800 border-b pb-2 flex items-center justify-between">
           <span class="flex items-center gap-2"><i class="fa-solid fa-id-card"></i> 4. Ảnh CCCD 2 mặt (Chụp ngang / Cắt chuẩn)</span>
           <span id="pdfStatusBadge" class="text-xs bg-slate-100 text-slate-500 px-2.5 py-1 rounded-full font-normal">Chưa tạo PDF</span>
         </h2>
 
-        <!-- Khung lưu ý tiêu chuẩn chụp ảnh -->
         <div class="bg-blue-50 border border-blue-200 rounded-lg p-2.5 text-xs text-blue-800 flex items-center gap-2">
           <i class="fa-solid fa-circle-info text-blue-600 text-sm flex-shrink-0"></i>
           <span>Vui lòng chụp theo ảnh mẫu: chụp vuông góc, rõ nét thông tin, không bị lóa sáng và lấy trọn 4 góc thẻ.</span>
@@ -328,7 +293,6 @@
             </div>
             
             <div id="frontPreviewContainer" class="h-44 bg-white border-2 border-dashed border-slate-300 rounded-lg flex items-center justify-center overflow-hidden mb-3 relative">
-              <!-- Placeholder hiển thị ảnh mẫu khi chưa tải ảnh của người dùng -->
               <div id="frontPlaceholder" class="w-full h-full p-2 flex flex-col items-center justify-center relative cursor-pointer" onclick="document.querySelector('#frontFileInput').click()">
                 <img src="cccd_mau_truoc.png" alt="Mẫu mặt trước CCCD" class="w-full h-full object-contain opacity-70 hover:opacity-90 transition">
                 <span class="absolute bottom-1 bg-black/60 text-white text-[10px] px-2 py-0.5 rounded-full backdrop-blur-sm pointer-events-none">
@@ -357,7 +321,6 @@
             </div>
 
             <div id="backPreviewContainer" class="h-44 bg-white border-2 border-dashed border-slate-300 rounded-lg flex items-center justify-center overflow-hidden mb-3 relative">
-              <!-- Placeholder hiển thị ảnh mẫu khi chưa tải ảnh của người dùng -->
               <div id="backPlaceholder" class="w-full h-full p-2 flex flex-col items-center justify-center relative cursor-pointer" onclick="document.querySelector('#backFileInput').click()">
                 <img src="cccd_mau_sau.png" alt="Mẫu mặt sau CCCD" class="w-full h-full object-contain opacity-70 hover:opacity-90 transition">
                 <span class="absolute bottom-1 bg-black/60 text-white text-[10px] px-2 py-0.5 rounded-full backdrop-blur-sm pointer-events-none">
@@ -388,19 +351,16 @@
     </form>
   </main>
 
-  <!-- MODAL CHỤP CAMERA: GỢI Ý CẦM NGANG MÁY, KHUNG ĐỨNG 54x85.6 ĐỂ KHI XOAY NGANG MÁY THÌ KHUNG NẰM TRỌN MÀN HÌNH -->
+  <!-- MODAL CHỤP CAMERA -->
   <div id="cameraModal" class="fixed inset-0 bg-black z-50 hidden flex flex-col justify-between p-3 select-none">
-    <!-- Dòng chữ nhắc nhở xoay ngang máy -->
     <div class="text-center bg-amber-500 text-slate-900 font-bold text-xs py-2 px-3 rounded-lg mx-auto shadow flex items-center justify-center gap-1.5 z-20 max-w-md w-full">
       <i class="fa-solid fa-rotate text-sm"></i>
       <span>Cầm ngang điện thoại để chụp ảnh CCCD to và bao quát nhất</span>
     </div>
 
-    <!-- Khung Camera & Khung nét đứt đứng (khi cầm ngang máy thì biến thành khung ngang bao trọn) -->
     <div class="relative flex-1 flex items-center justify-center overflow-hidden my-2 bg-black">
       <video id="cameraVideo" autoplay playsinline webkit-playsinline muted class="w-full h-full object-cover pointer-events-none"></video>
 
-      <!-- Khung nét đứt gợi ý: tỷ lệ đứng 54/85.6, cao 68vh -->
       <div class="absolute h-[68vh] max-h-[540px] max-w-[85vw] aspect-[54/85.6] rounded-xl landscape-guide-box pointer-events-none flex flex-col justify-between p-3 text-white z-10">
         <div class="flex justify-between items-center text-xs">
           <span class="bg-black/60 px-2 py-0.5 rounded font-semibold"><i class="fa-solid fa-id-card"></i> Khung CCCD</span>
@@ -412,7 +372,6 @@
       </div>
     </div>
 
-    <!-- Thanh nút bấm: Nút chụp tròn màu xanh luôn sẵn sàng -->
     <div class="flex items-center justify-around pb-2 z-20">
       <button type="button" onclick="closeCameraModal()" class="text-white text-sm px-5 py-2.5 bg-slate-800 hover:bg-slate-700 active:scale-95 rounded-xl transition">Hủy</button>
       <button type="button" onclick="takeSnapshot()" class="w-16 h-16 bg-white border-4 border-blue-500 rounded-full flex items-center justify-center shadow-lg active:scale-90 transition">
@@ -424,7 +383,7 @@
     </div>
   </div>
 
-  <!-- MODAL CROP ẢNH (CÓ 2 NÚT XOAY TRÁI & PHẢI) -->
+  <!-- MODAL CROP ẢNH -->
   <div id="cropModal" class="fixed inset-0 bg-black/90 z-50 hidden flex flex-col justify-between p-3 select-none">
     <div class="text-white text-sm font-medium flex items-center justify-between pb-2 border-b border-slate-700">
       <span><i class="fa-solid fa-crop-simple"></i> Căn chỉnh & Cắt góc ảnh CCCD</span>
@@ -434,17 +393,13 @@
       <img id="imageToCrop" class="max-w-full max-h-full">
     </div>
     <div class="flex items-center gap-2">
-      <!-- Nút xoay ngược chiều kim đồng hồ 90 độ -->
       <button type="button" onclick="rotateCropImage(-90)" class="bg-slate-700 hover:bg-slate-600 active:scale-95 text-white text-xs px-3 py-2.5 rounded-lg flex items-center gap-1.5 transition">
         <i class="fa-solid fa-rotate-left"></i> Xoay trái
       </button>
-      <!-- Nút xoay theo chiều kim đồng hồ 90 độ -->
       <button type="button" onclick="rotateCropImage(90)" class="bg-slate-700 hover:bg-slate-600 active:scale-95 text-white text-xs px-3 py-2.5 rounded-lg flex items-center gap-1.5 transition">
         <i class="fa-solid fa-rotate-right"></i> Xoay phải
       </button>
-      <!-- Nút Hủy -->
       <button type="button" onclick="closeCropModal()" class="flex-1 bg-slate-600 hover:bg-slate-500 text-white text-sm py-2.5 rounded-lg transition">Hủy</button>
-      <!-- Nút Cắt xong -->
       <button type="button" onclick="applyCrop()" class="flex-1 bg-blue-600 hover:bg-blue-700 active:scale-95 text-white font-semibold text-sm py-2.5 rounded-lg shadow transition flex items-center justify-center gap-1.5">
         <i class="fa-solid fa-check"></i> Xong
       </button>
@@ -452,224 +407,22 @@
   </div>
 
   <script>
-    // ================= CẤU HÌNH HỆ THỐNG =================
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwKM8cbF6wSqQ1WWKkLTRi2MdlJOlIkEQzvzq0j4YAXX_6iO0jN1eRSysRLI0HnkZHP5A/exec";
     const IMGBB_API_KEY = "9b4a10db15d694a88f3aa0d1ffbc0669";
 
-    /// BỘ ĐIỀU KHIỂN NHẬP NGÀY THÁNG: NGÀY (1-2 số) -> ẤN SANG -> THÁNG (max 12) -> ẤN SANG -> NĂM
-    // BỘ MẶT NẠ HIỆN SẴN DẤU GẠCH: __/__/____ (2 SỐ NGÀY / 2 SỐ THÁNG / 4 SỐ NĂM)
-    function setupDateInputMask(selector) {
-      const MASK_EMPTY = '__/__/____';
-
-      document.querySelectorAll(selector).forEach(el => {
-        el.setAttribute('placeholder', '__/__/____');
-        el.setAttribute('maxlength', '10');
-
-        // 1. Khi click / focus vào ô: hiện sẵn ngay "__/__/____" nếu ô đang trống
-        el.addEventListener('focus', function() {
-          if (!this.value || this.value.trim() === '') {
-            this.value = MASK_EMPTY;
-            this.setSelectionRange(0, 0);
-          } else {
-            const firstBlank = this.value.indexOf('_');
-            if (firstBlank !== -1) {
-              setTimeout(() => this.setSelectionRange(firstBlank, firstBlank), 10);
-            }
-          }
-        });
-
-        el.addEventListener('click', function() {
-          if (this.value === MASK_EMPTY) {
-            this.setSelectionRange(0, 0);
-          }
-        });
-
-        // 2. Rời chuột ra ngoài: nếu chưa điền gì thì trả về rỗng để không bị vướng
-        el.addEventListener('blur', function() {
-          if (this.value === MASK_EMPTY) {
-            this.value = '';
-          }
-        });
-
-        // 3. Xử lý gõ số, phím sang phải (->), phím "/" và xóa lùi (Backspace)
-        el.addEventListener('keydown', function(e) {
-          const key = e.key;
-          let val = this.value;
-
-          if (!val || val.length !== 10) {
-            val = MASK_EMPTY;
-            this.value = val;
-          }
-
-          let start = this.selectionStart;
-
-          // Phím MŨI TÊN SANG PHẢI (ArrowRight) hoặc PHÍM GẠCH CHÉO (/)
-          if (key === 'ArrowRight' || key === '/') {
-            e.preventDefault();
-            let arr = val.split('');
-
-            // Đang ở phần NGÀY (vị trí 0 hoặc 1)
-            if (start <= 2) {
-              if (arr[0] !== '_' && arr[1] === '_') {
-                arr[1] = arr[0]; arr[0] = '0'; // Gõ 1 số (vd '2_') ấn sang -> tự thành '02'
-              } else if (arr[0] === '_' && arr[1] === '_') {
-                arr[0] = '0'; arr[1] = '1';
-              }
-              this.value = arr.join('');
-              this.setSelectionRange(3, 3); // Nhảy sang vị trí Tháng
-              return;
-            }
-
-            // Đang ở phần THÁNG (vị trí 3 hoặc 4)
-            if (start >= 3 && start <= 5) {
-              if (arr[3] !== '_' && arr[4] === '_') {
-                let m = parseInt(arr[3], 10);
-                if (m > 12) m = 12;
-                arr[3] = '0'; arr[4] = '' + m; // Gõ 1 số (vd '6_') ấn sang -> tự thành '06'
-              } else if (arr[3] === '_' && arr[4] === '_') {
-                arr[3] = '0'; arr[4] = '1';
-              }
-              this.value = arr.join('');
-              this.setSelectionRange(6, 6); // Nhảy sang vị trí Năm
-              return;
-            }
-            return;
-          }
-
-          // Phím Backspace: xóa lùi và lùi qua dấu "/"
-          if (key === 'Backspace') {
-            e.preventDefault();
-            let arr = val.split('');
-            let pos = start;
-
-            if (pos === 3) pos = 2;
-            if (pos === 6) pos = 5;
-
-            let delPos = pos - 1;
-            if (delPos === 2 || delPos === 5) delPos--;
-
-            if (delPos >= 0) {
-              arr[delPos] = '_';
-              this.value = arr.join('');
-              this.setSelectionRange(delPos, delPos);
-            }
-            return;
-          }
-
-          // Phím số từ 0 đến 9
-          if (/^[0-9]$/.test(key)) {
-            e.preventDefault();
-            let arr = val.split('');
-            let pos = start;
-
-            if (pos === 2) pos = 3;
-            if (pos === 5) pos = 6;
-            if (pos >= 10) return;
-
-            // Xử lý thông minh phần NGÀY
-            if (pos === 0) {
-              let num = parseInt(key, 10);
-              if (num >= 4) { // Gõ 4-9 tự chuyển thành 04/-09/ và nhảy sang tháng
-                arr[0] = '0'; arr[1] = key;
-                this.value = arr.join('');
-                this.setSelectionRange(3, 3);
-                return;
-              } else {
-                arr[0] = key;
-                this.value = arr.join('');
-                this.setSelectionRange(1, 1);
-                return;
-              }
-            }
-
-            if (pos === 1) { // Gõ xong số ngày thứ 2 -> tự nhảy sang tháng
-              let dayNum = parseInt(arr[0] + key, 10);
-              if (dayNum > 31) dayNum = 31;
-              if (dayNum < 1) dayNum = 1;
-              let dayStr = dayNum < 10 ? '0' + dayNum : '' + dayNum;
-              arr[0] = dayStr[0]; arr[1] = dayStr[1];
-              this.value = arr.join('');
-              this.setSelectionRange(3, 3);
-              return;
-            }
-
-            // Xử lý thông minh phần THÁNG
-            if (pos === 3) {
-              let num = parseInt(key, 10);
-              if (num >= 2) { // Gõ 2-9 tự chuyển thành 02/-09/ và nhảy sang năm
-                arr[3] = '0'; arr[4] = key;
-                this.value = arr.join('');
-                this.setSelectionRange(6, 6);
-                return;
-              } else {
-                arr[3] = key;
-                this.value = arr.join('');
-                this.setSelectionRange(4, 4);
-                return;
-              }
-            }
-
-            if (pos === 4) { // Gõ xong số tháng thứ 2 -> khóa max 12 và tự sang năm
-              let mNum = parseInt(arr[3] + key, 10);
-              if (mNum > 12) mNum = 12;
-              if (mNum < 1) mNum = 1;
-              let mStr = mNum < 10 ? '0' + mNum : '' + mNum;
-              arr[3] = mStr[0]; arr[4] = mStr[1];
-              this.value = arr.join('');
-              this.setSelectionRange(6, 6);
-              return;
-            }
-
-            // Xử lý phần NĂM
-            if (pos >= 6 && pos <= 9) {
-              arr[pos] = key;
-              this.value = arr.join('');
-              this.setSelectionRange(pos + 1, pos + 1);
-              return;
-            }
-          }
-        });
-      });
-    }
-
-    // Kích hoạt mặt nạ cho cả Ngày sinh và Ngày cấp CCCD
-    setupDateInputMask('#ngaySinh, #ngayCapCCCD');
-
-    // Kích hoạt cho cả 2 ô Ngày sinh và Ngày cấp CCCD
-    setupDateInputMask('#ngaySinh, #ngayCapCCCD');
-
-    // Tự động chèn dấu "/" khi gõ số (gõ 21062021 sẽ tự tách thành 21/06/2021)
-    ['#ngaySinh', '#ngayCapCCCD'].forEach(id => {
-      const el = document.querySelector(id);
-      if (el) {
-        el.addEventListener('input', function(e) {
-          if (e.inputType === 'deleteContentBackward') return;
-          let v = this.value.replace(/\D/g, '').slice(0, 8);
-          let res = '';
-          if (v.length > 0) res = v.slice(0, 2);
-          if (v.length >= 3) res += '/' + v.slice(2, 4);
-          if (v.length >= 5) res += '/' + v.slice(4, 8);
-          this.value = res;
-        });
-      }
-    });
-// BỘ ĐIỀU KHIỂN: VIẾT XONG TỰ HIỆN DẤU "/" - ẤN SANG HOẶC VIẾT TIẾP ĐỂ CHUYỂN
+    // BỘ ĐIỀU KHIỂN NHẬP NGÀY THÁNG TỰ ĐỘNG CHÈN DẤU GẠCH "/"
     function setupDateInputMask(selector) {
       document.querySelectorAll(selector).forEach(el => {
         el.setAttribute('placeholder', 'dd/mm/yyyy');
         el.setAttribute('maxlength', '10');
 
-        // 1. Xử lý khi ấn phím Mũi tên sang phải (ArrowRight) hoặc phím gạch chéo (/)
         el.addEventListener('keydown', function(e) {
           const key = e.key;
           let val = this.value;
           const start = this.selectionStart;
 
-          // Khi ấn phím MŨI TÊN SANG PHẢI hoặc PHÍM "/"
           if (key === 'ArrowRight' || key === '/') {
             const parts = val.split('/');
-            
-            // Đang ở phần NGÀY: tự đệm số 0 nếu mới viết 1 số, hiện dấu "/" và nhảy sang Tháng
             if (parts.length === 1 || (parts.length > 1 && start <= parts[0].length)) {
               let day = parts[0].replace(/\D/g, '');
               if (day.length > 0) {
@@ -680,29 +433,26 @@
                 day = dNum < 10 ? '0' + dNum : '' + dNum;
                 const rest = parts.slice(1).join('/');
                 this.value = day + '/' + rest;
-                this.setSelectionRange(3, 3); // Chuyển con trỏ sang viết Tháng
+                this.setSelectionRange(3, 3);
                 return;
               }
             }
-            
-            // Đang ở phần THÁNG: tự đệm số 0 nếu mới viết 1 số, hiện dấu "/" và nhảy sang Năm
             if (parts.length >= 2 && start > parts[0].length && start <= (parts[0].length + 1 + parts[1].length)) {
               let month = parts[1].replace(/\D/g, '');
               if (month.length > 0) {
                 e.preventDefault();
                 let mNum = parseInt(month, 10);
-                if (mNum > 12) mNum = 12; // Tháng tối đa đến 12
+                if (mNum > 12) mNum = 12;
                 if (mNum < 1) mNum = 1;
                 month = mNum < 10 ? '0' + mNum : '' + mNum;
                 const year = parts[2] || '';
                 this.value = parts[0] + '/' + month + '/' + year;
-                this.setSelectionRange(6, 6); // Chuyển con trỏ sang viết Năm
+                this.setSelectionRange(6, 6);
                 return;
               }
             }
           }
 
-          // Xóa lùi bằng Backspace không bị kẹt ở dấu "/"
           if (key === 'Backspace') {
             if (start === 3 && val[2] === '/') {
               e.preventDefault();
@@ -719,21 +469,16 @@
           }
         });
 
-        // 2. Tự động hiện dấu "/" ngay khi viết xong ngày hoặc tháng
         el.addEventListener('input', function(e) {
           if (e.inputType === 'deleteContentBackward') return;
-          
           let val = this.value;
           const parts = val.split('/');
 
-          // Đang nhập NGÀY
           if (parts.length === 1) {
             let d = parts[0].replace(/\D/g, '');
-            // Nếu gõ số từ 4 trở lên (ngày chỉ từ 01-31) -> tự hiện 04/ đến 09/ và nhảy sang tháng
             if (d.length === 1 && parseInt(d, 10) >= 4) {
               this.value = '0' + d + '/';
             } else if (d.length >= 2) {
-              // Viết xong 2 số ngày -> tự hiện dấu "/" ngăn cách và sẵn sàng viết tháng
               let dNum = parseInt(d.slice(0, 2), 10);
               if (dNum > 31) dNum = 31;
               if (dNum < 1) dNum = 1;
@@ -742,24 +487,20 @@
             return;
           }
 
-          // Đang nhập THÁNG
           if (parts.length === 2) {
             let day = parts[0].replace(/\D/g, '').slice(0, 2);
             let m = parts[1].replace(/\D/g, '');
-            // Nếu gõ số từ 2 trở lên (tháng chỉ từ 01-12) -> tự hiện 02/ đến 09/ và nhảy sang năm
             if (m.length === 1 && parseInt(m, 10) >= 2) {
               this.value = day + '/0' + m + '/';
             } else if (m.length >= 2) {
-              // Viết xong 2 số tháng -> tự hiện dấu "/" ngăn cách và sẵn sàng viết năm
               let mNum = parseInt(m.slice(0, 2), 10);
-              if (mNum > 12) mNum = 12; // Khóa tháng tối đa là 12
+              if (mNum > 12) mNum = 12;
               if (mNum < 1) mNum = 1;
               this.value = day + '/' + (mNum < 10 ? '0' + mNum : mNum) + '/';
             }
             return;
           }
 
-          // Đang nhập NĂM
           if (parts.length >= 3) {
             let day = parts[0].replace(/\D/g, '').slice(0, 2);
             let month = parts[1].replace(/\D/g, '').slice(0, 2);
@@ -769,7 +510,6 @@
           }
         });
 
-        // Chuẩn hóa định dạng khi rời khỏi ô
         el.addEventListener('blur', function() {
           const parts = this.value.trim().split('/');
           if (parts.length >= 2 && parts[0] && parts[1]) {
@@ -788,10 +528,8 @@
       });
     }
 
-    // Kích hoạt cho cả Ngày sinh và Ngày cấp CCCD
     setupDateInputMask('#ngaySinh, #ngayCapCCCD');
 
-    // HÀM XEM ẢNH HƯỚNG DẪN STK: CÓ ĐẦY ĐỦ NÚT "X" VÀ NÚT "ĐÓNG" ĐỂ THOÁT
     function openGuideImage(src) {
       Swal.fire({
         imageUrl: src || 'huong_dan_stk.png',
@@ -808,6 +546,7 @@
         }
       });
     }
+
     let currentSide = 'front';
     let frontCroppedDataUrl = null;
     let backCroppedDataUrl = null;
@@ -843,6 +582,44 @@
       this.setSelectionRange(pos, pos);
     });
 
+    // --- XỬ LÝ SỰ KIỆN ĐỔI VỊ TRÍ CÔNG VIỆC ---
+    function handleRoleChange() {
+      const selected = document.querySelector('input[name="viTriOption"]:checked')?.value || 'Hướng dẫn viên';
+      const customBox = document.getElementById('customRoleBox');
+      const customInput = document.getElementById('customRoleInput');
+      const vehicleBox = document.getElementById('vehicleBox');
+      const hdvCardBox = document.getElementById('hdvCardBox');
+      const hdvCardInput = document.getElementById('maTheHDV');
+
+      // 1. Ô nhập nghề nghiệp cụ thể khi chọn "Khác"
+      if (selected === 'Khác') {
+        customBox.classList.remove('hidden');
+        customInput.focus();
+      } else {
+        customBox.classList.add('hidden');
+        customInput.value = '';
+      }
+
+      // 2. Chỉ CTV và Khác mới hỏi phương tiện
+      if (selected === 'CTV' || selected === 'Khác') {
+        vehicleBox.classList.remove('hidden');
+      } else {
+        vehicleBox.classList.add('hidden');
+        document.querySelectorAll('input[name="phuongTien"]').forEach(r => r.checked = false);
+      }
+
+      // 3. Chỉ Hướng dẫn viên mới hỏi Mã số thẻ HDV
+      if (selected === 'Hướng dẫn viên') {
+        hdvCardBox.classList.remove('hidden');
+      } else {
+        hdvCardBox.classList.add('hidden');
+        hdvCardInput.value = '';
+      }
+    }
+
+    // Khởi tạo trạng thái ban đầu cho các ô phụ thuộc chức danh
+    handleRoleChange();
+
     // --- SĐT ĐỦ 10 SỐ VÀ TỰ ĐỘNG ĐIỀN FORM ---
     const phoneInput = document.getElementById('soDienThoai');
     const phoneCounter = document.getElementById('phoneCounter');
@@ -873,7 +650,7 @@
     });
 
     let serverHasPdf = false;
-    let currentServerData = null; // Lưu trạng thái các trường đã có sẵn trên Sheet Data
+    let currentServerData = null;
 
     async function triggerAutoFillByPhone(phone) {
       if (isFetchingPhone) return;
@@ -891,19 +668,26 @@
           currentServerData = data;
           phoneStatus.innerHTML = `<span class="text-emerald-600 font-semibold"><i class="fa-solid fa-circle-check"></i> Đã nhận diện: ${data.hoTen} (${data.maSo})</span>`;
 
-          // 1. Tự động điền Họ tên, Vị trí, Ngân hàng
           if (data.hoTen) document.getElementById('hoTen').value = data.hoTen;
-          if (data.maTheHDV) document.getElementById('maTheHDV').value = data.maTheHDV;
+          if (data.noiO) document.getElementById('noiO').value = data.noiO;
 
           const role = (data.ngheNghiep || '').trim();
           const radioToCheck = document.querySelector(`input[name="viTriOption"][value="${role}"]`);
           if (radioToCheck) {
             radioToCheck.checked = true;
-            handleRoleChange();
           } else if (role) {
             document.querySelector('input[name="viTriOption"][value="Khác"]').checked = true;
-            handleRoleChange();
             document.getElementById('customRoleInput').value = role;
+          }
+          handleRoleChange();
+
+          if (data.maTheHDV && role === 'Hướng dẫn viên') {
+            document.getElementById('maTheHDV').value = data.maTheHDV;
+          }
+
+          if (data.phuongTien && (role === 'CTV' || !radioToCheck)) {
+            const vRadio = document.querySelector(`input[name="phuongTien"][value="${data.phuongTien}"]`);
+            if (vRadio) vRadio.checked = true;
           }
 
           if (data.nganHang) document.getElementById('nganHang').value = data.nganHang;
@@ -912,7 +696,6 @@
             document.getElementById('chuTaiKhoan').value = removeVietnameseTones(data.chuTaiKhoan).toUpperCase();
           }
 
-          // 2. Giới tính
           if (data.hasGioiTinh) {
             const r = document.querySelector(`input[name="gioiTinh"][value="${data.gioiTinh}"]`);
             if (r) r.checked = true;
@@ -924,11 +707,10 @@
             document.getElementById('gioiTinhBox').classList.add('border-red-500', 'bg-red-50');
           }
 
-          // 3. BẢO MẬT: KHÔNG TỰ ĐIỀN 4 TRƯỜNG NHẠY CẢM, NẾU ĐÃ CÓ THÌ BỎ BẮT BUỘC NHẬP
-          // - Số CCCD
+          // Bảo mật trường nhạy cảm
           const cccdInp = document.getElementById('soCCCD');
           const cccdBadge = document.getElementById('soCCCDBadge');
-          cccdInp.value = ''; // Để trống bảo mật
+          cccdInp.value = '';
           if (data.hasCCCD) {
             cccdInp.placeholder = '•••••••••••• (Đã có trong hệ thống - Để trống nếu không đổi)';
             cccdInp.removeAttribute('required');
@@ -945,10 +727,9 @@
             cccdInp.classList.add('border-red-500', 'bg-red-50');
           }
 
-          // - Ngày tháng năm sinh (Nếu chỉ có 4 số năm -> bắt nhập lại đủ ngày/tháng/năm)
           const nsInp = document.getElementById('ngaySinh');
           const nsBadge = document.getElementById('ngaySinhBadge');
-          nsInp.value = ''; // Để trống bảo mật
+          nsInp.value = '';
           if (data.hasValidBirthdate) {
             nsInp.placeholder = '••/••/•••• (Đã có trong hệ thống - Để trống nếu không đổi)';
             nsInp.removeAttribute('required');
@@ -965,10 +746,9 @@
             nsInp.classList.add('border-red-500', 'bg-red-50');
           }
 
-          // - Ngày cấp CCCD
           const ncInp = document.getElementById('ngayCapCCCD');
           const ncBadge = document.getElementById('ngayCapBadge');
-          ncInp.value = ''; // Để trống bảo mật
+          ncInp.value = '';
           if (data.hasNgayCap) {
             ncInp.placeholder = '••/••/•••• (Đã có trong hệ thống - Để trống nếu không đổi)';
             ncInp.removeAttribute('required');
@@ -985,10 +765,9 @@
             ncInp.classList.add('border-red-500', 'bg-red-50');
           }
 
-          // - Địa chỉ thường trú
           const dcInp = document.getElementById('diaChi');
           const dcBadge = document.getElementById('diaChiBadge');
-          dcInp.value = ''; // Để trống bảo mật
+          dcInp.value = '';
           if (data.hasDiaChi) {
             dcInp.placeholder = '•••••••••••• (Đã có trong hệ thống - Để trống nếu không đổi)';
             dcInp.removeAttribute('required');
@@ -1005,7 +784,6 @@
             dcInp.classList.add('border-red-500', 'bg-red-50');
           }
 
-          // 4. Trạng thái ảnh CCCD
           const pdfBadge = document.getElementById('pdfStatusBadge');
           if (data.hasPdf) {
             serverHasPdf = true;
@@ -1017,7 +795,6 @@
             pdfBadge.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i> Chưa có ảnh CCCD (Bắt buộc chụp/tải)';
           }
 
-          // 5. Thông báo tình trạng hồ sơ
           const missing = data.missingList || [];
           if (missing.length > 0) {
             Swal.fire({
@@ -1025,7 +802,7 @@
               title: `Hồ sơ: ${data.hoTen} (${data.maSo})`,
               html: `
                 <div class="text-left text-sm space-y-2 text-slate-700">
-                  <p>Hệ thống đã nhận diện mã số. Vì lý do bảo mật, các thông tin CCCD đã lưu sẽ được ẩn.</p>
+                  <p>Hệ thống đã nhận diện mã số. Các thông tin CCCD đã lưu được ẩn để bảo mật.</p>
                   <div class="p-3 bg-red-50 border border-red-300 rounded-lg text-red-700 text-xs">
                     <p class="font-bold flex items-center gap-1.5 mb-1 text-red-800">
                       <i class="fa-solid fa-triangle-exclamation"></i> Hồ sơ của bạn đang THIẾU các mục sau:
@@ -1061,77 +838,6 @@
       }
     }
 
-    function handleMissingFieldsAlert(data) {
-      resetMissingBadges();
-      const missing = [];
-
-      // Kiểm tra thiếu Giới tính
-      const isMissingGioiTinh = data.isMissingGioiTinh || !document.querySelector('input[name="gioiTinh"]:checked');
-      if (isMissingGioiTinh) {
-        missing.push("Giới tính");
-        document.getElementById('gioiTinhBadge').classList.remove('hidden');
-        document.getElementById('gioiTinhBox').classList.add('border-red-500', 'bg-red-50');
-      }
-
-      const isMissingNgayCap = data.isMissingNgayCap || !document.getElementById('ngayCapCCCD').value;
-      const isMissingDiaChi = data.isMissingDiaChi || !document.getElementById('diaChi').value;
-
-      if (isMissingNgayCap) {
-        missing.push("Ngày cấp Căn cước công dân");
-        document.getElementById('ngayCapBadge').classList.remove('hidden');
-        document.getElementById('ngayCapCCCD').classList.add('border-red-500', 'bg-red-50');
-      }
-
-      if (isMissingDiaChi) {
-        missing.push("Địa chỉ thường trú");
-        document.getElementById('diaChiBadge').classList.remove('hidden');
-        document.getElementById('diaChi').classList.add('border-red-500', 'bg-red-50');
-      }
-
-      if (missing.length > 0) {
-        Swal.fire({
-          icon: 'warning',
-          title: `Hồ sơ: ${data.hoTen} (${data.maSo})`,
-          html: `
-            <div class="text-left text-sm space-y-2.5 mt-2">
-              <p class="text-slate-700">Hệ thống đã tự động điền các thông tin có sẵn từ <strong>sheet Data</strong>.</p>
-              <div class="p-3 bg-red-50 border border-red-300 rounded-lg text-red-700">
-                <p class="font-bold mb-1 flex items-center gap-1.5"><i class="fa-solid fa-triangle-exclamation"></i> Hồ sơ của bạn đang THIẾU thông tin sau:</p>
-                <ul class="list-disc list-inside space-y-1 font-semibold text-red-800">
-                  ${missing.map(m => `<li>${m}</li>`).join('')}
-                </ul>
-              </div>
-              <p class="text-xs text-slate-500 italic">* Các mục đang thiếu đã được viền đỏ phía dưới, bạn vui lòng điền bổ sung và nạp ảnh CCCD 2 mặt để hoàn tất.</p>
-            </div>
-          `,
-          confirmButtonText: 'Bổ sung thông tin ngay',
-          confirmButtonColor: '#2563eb'
-        });
-      } else {
-        const Toast = Swal.mixin({
-          toast: true,
-          position: 'top-end',
-          showConfirmButton: false,
-          timer: 2500,
-          timerProgressBar: true
-        });
-        Toast.fire({
-          icon: 'success',
-          title: `Đã tự động điền đủ hồ sơ: ${data.hoTen}`
-        });
-      }
-    }
-
-    function resetMissingBadges() {
-      document.getElementById('gioiTinhBadge').classList.add('hidden');
-      document.getElementById('gioiTinhBox').classList.remove('border-red-500', 'bg-red-50');
-      document.getElementById('ngayCapBadge').classList.add('hidden');
-      document.getElementById('diaChiBadge').classList.add('hidden');
-      document.getElementById('ngayCapCCCD').classList.remove('border-red-500', 'bg-red-50');
-      document.getElementById('diaChi').classList.remove('border-red-500', 'bg-red-50');
-    }
-
-    // Tự động tắt viền đỏ khi người dùng bấm chọn Nam hoặc Nữ
     document.querySelectorAll('input[name="gioiTinh"]').forEach(r => {
       r.addEventListener('change', () => {
         document.getElementById('gioiTinhBadge').classList.add('hidden');
@@ -1139,30 +845,6 @@
       });
     });
 
-    function handleRoleChange() {
-      const selected = document.querySelector('input[name="viTriOption"]:checked').value;
-      const customBox = document.getElementById('customRoleBox');
-      const customInput = document.getElementById('customRoleInput');
-      const ctvBox = document.getElementById('ctvExtraBox');
-
-      // 1. Xử lý khi chọn "Khác"
-      if (selected === 'Khác') {
-        customBox.classList.remove('hidden');
-        customInput.focus();
-      } else {
-        customBox.classList.add('hidden');
-        customInput.value = '';
-      }
-
-      // 2. Xử lý khi chọn "CTV"
-      if (selected === 'CTV') {
-        ctvBox.classList.remove('hidden');
-      } else {
-        ctvBox.classList.add('hidden');
-      }
-    }
-
-    // ================= XỬ LÝ CAMERA & CẮT ẢNH: TỰ ĐỘNG XOAY NGANG & BUNG KHUNG CROP =================
     // ================= XỬ LÝ CAMERA & CẮT ẢNH =================
     async function startCameraCapture(side) {
       currentSide = side;
@@ -1186,16 +868,12 @@
         });
 
         const video = document.getElementById('cameraVideo');
-        
-        // 1. KHÓA ÉP PHÁT INLINE (TUYỆT ĐỐI KHÔNG BẬT CONTROLS ĐỂ KHÔNG BỊ NHẢY SANG TRÌNH PHÁT APPLE)
         video.removeAttribute('controls');
         video.controls = false;
         video.playsInline = true;
         video.muted = true;
         video.setAttribute('playsinline', '');
         video.setAttribute('webkit-playsinline', '');
-        
-        // 2. GÁN LUỒNG VÀ PHÁT TRỰC TIẾP
         video.srcObject = cameraStream;
         video.play().catch(e => console.log("Lỗi play camera:", e));
 
@@ -1218,7 +896,6 @@
       document.getElementById('cameraModal').classList.add('hidden');
     }
 
-    // 1. Chụp ảnh: Tự động xoay ảnh -90 độ sang ngang ngay lập tức
     function takeSnapshot() {
       const video = document.getElementById('cameraVideo');
       if (!video || !video.videoWidth) {
@@ -1230,8 +907,6 @@
       const vh = video.videoHeight;
       const canvas = document.createElement('canvas');
 
-      // Khi bạn cầm ngang máy chụp (video dọc vh > vw):
-      // Xoay -90 độ trên canvas để ảnh CCCD nằm ngang ngay tức khắc
       if (vh > vw) {
         canvas.width = vh;
         canvas.height = vw;
@@ -1251,7 +926,6 @@
       openCropModal(dataUrl);
     }
 
-    // Hàm bổ trợ: Tự động xoay ngang nếu ảnh tải tệp từ máy lên đang ở dạng ảnh đứng (như Ảnh 3)
     function ensureLandscape(dataUrl, callback) {
       const img = new Image();
       img.onload = function() {
@@ -1274,7 +948,6 @@
       img.src = dataUrl;
     }
 
-    // 2. Tải tệp từ máy lên
     function handleFileSelect(event, side) {
       currentSide = side;
       const file = event.target.files[0];
@@ -1289,7 +962,6 @@
       event.target.value = "";
     }
 
-    // 3. Mở modal cắt ảnh: Khung crop tự động bao trọn màn hình ngang y hệt Ảnh 2
     function openCropModal(imageSrc) {
       const modal = document.getElementById('cropModal');
       const image = document.getElementById('imageToCrop');
@@ -1302,9 +974,9 @@
       }
 
       cropper = new Cropper(image, {
-        aspectRatio: 85.6 / 54, // Tỉ lệ chuẩn CCCD
+        aspectRatio: 85.6 / 54,
         viewMode: 1,
-        autoCropArea: 0.98,     // Bao phủ tối đa 98% vừa khít thẻ
+        autoCropArea: 0.98,
         responsive: true,
         background: false
       });
@@ -1347,7 +1019,6 @@
       checkAndGeneratePdf();
     }
 
-    // Ghép 2 ảnh vào PDF khổ A4
     async function checkAndGeneratePdf() {
       if (!frontCroppedDataUrl || !backCroppedDataUrl) return null;
 
@@ -1384,7 +1055,6 @@
       }
     }
 
-    // SỬA LỖI REPLACE NULL: Nếu không có ảnh chụp mới thì bỏ qua an toàn, không báo lỗi đỏ
     async function uploadToImgBB(base64Data, fileName) {
       if (!base64Data) return "";
       const cleanBase64 = base64Data.replace(/^data:image\/\w+;base64,/, '');
@@ -1399,11 +1069,10 @@
       throw new Error(resData.error ? resData.error.message : 'Lỗi upload ảnh ImgBB');
     }
 
-    // --- GỬI DỮ LIỆU FORM (ĐÃ KIỂM TRA GIỚI TÍNH, CCCD 12 SỐ, HỌ TÊN = CHỦ TK, CTV) ---
+    // --- GỬI DỮ LIỆU FORM ---
     document.getElementById('personnelForm').addEventListener('submit', async function(e) {
       e.preventDefault();
 
-      // 1. Kiểm tra bắt buộc chọn Giới tính đầu tiên
       const checkedGioiTinh = document.querySelector('input[name="gioiTinh"]:checked');
       if (!checkedGioiTinh) {
         Swal.fire({
@@ -1419,7 +1088,6 @@
       }
       const gioiTinhVal = checkedGioiTinh.value;
 
-      // 2. Kiểm tra Số điện thoại (10 số, bắt đầu bằng số 0)
       const phone = trimTrailingSpaces(document.getElementById('soDienThoai').value).replace(/\D/g, '');
       if (phone.length !== 10 || !phone.startsWith('0')) {
         Swal.fire('Sai số điện thoại', 'Số điện thoại bắt buộc phải có đúng 10 chữ số và bắt đầu bằng số 0!', 'warning');
@@ -1427,7 +1095,6 @@
         return;
       }
 
-      // 3. Kiểm tra các trường nhạy cảm: cho phép để trống nếu hệ thống đã có, bắt buộc nhập nếu chưa có
       const rawCccd = trimTrailingSpaces(document.getElementById('soCCCD').value);
       const cccd = rawCccd.replace(/\D/g, '');
       if (rawCccd) {
@@ -1474,7 +1141,20 @@
         return;
       }
 
-      // 4. Bắt buộc Họ tên và Chủ tài khoản phải giống nhau
+      // KIỂM TRA PHƯỜNG NƠI Ở (BẮT BUỘC VỚI MỌI ĐỐI TƯỢNG)
+      const noiOVal = trimTrailingSpaces(document.getElementById('noiO').value);
+      if (!noiOVal) {
+        Swal.fire({
+          icon: 'warning',
+          title: 'Thiếu thông tin nơi ở',
+          text: 'Vui lòng nhập Phường nơi bạn đang ở hiện tại!',
+          confirmButtonColor: '#2563eb'
+        });
+        document.getElementById('noiO').focus();
+        return;
+      }
+
+      // KIỂM TRA HỌ TÊN VÀ CHỦ TÀI KHOẢN
       const hoTenClean = removeVietnameseTones(trimTrailingSpaces(document.getElementById('hoTen').value)).toUpperCase().replace(/\s+/g, ' ');
       const chuTkClean = removeVietnameseTones(trimTrailingSpaces(document.getElementById('chuTaiKhoan').value)).toUpperCase().replace(/\s+/g, ' ');
 
@@ -1486,7 +1166,7 @@
             <div class="text-left text-sm space-y-2 text-slate-700">
               <p>Họ và tên: <strong class="text-blue-700">${hoTenClean}</strong></p>
               <p>Chủ tài khoản: <strong class="text-red-600">${chuTkClean}</strong></p>
-              <p class="text-xs text-red-600 italic mt-2">Bắt buộc Họ tên và Chủ tài khoản phải giống nhau để bảo vệ an toàn thanh toán, tránh sửa số tài khoản của người khác.</p>
+              <p class="text-xs text-red-600 italic mt-2">Bắt buộc Họ tên và Chủ tài khoản phải giống nhau để bảo vệ an toàn thanh toán.</p>
             </div>
           `,
           confirmButtonText: 'Kiểm tra lại',
@@ -1495,7 +1175,6 @@
         return;
       }
 
-      // 5. Kiểm tra bắt buộc có ảnh CCCD nếu Drive chưa có
       const hasNewPhotos = Boolean(frontCroppedDataUrl && backCroppedDataUrl);
       if (!serverHasPdf && !hasNewPhotos) {
         Swal.fire({
@@ -1508,37 +1187,38 @@
         return;
       }
 
-      // Đảm bảo PDF luôn được ghép thành công trước khi gửi
       if (hasNewPhotos && !generatedPdfBase64) {
         generatedPdfBase64 = await checkAndGeneratePdf();
       }
 
-      // 6. Kiểm tra Vị trí công việc & các mục phát sinh của CTV
+      // KIỂM TRA VỊ TRÍ, PHƯƠNG TIỆN & MÃ THẺ HDV
       const selectedRole = document.querySelector('input[name="viTriOption"]:checked').value;
       let finalRole = selectedRole;
       let phuongTienVal = '';
-      let noiOVal = '';
+      let maTheHDVVal = '';
 
       if (selectedRole === 'Khác') {
         finalRole = trimTrailingSpaces(document.getElementById('customRoleInput').value);
         if (!finalRole) {
           Swal.fire('Thiếu thông tin', 'Vui lòng nhập vị trí công việc khi chọn "Khác"!', 'warning');
+          document.getElementById('customRoleInput').focus();
           return;
         }
-      } else if (selectedRole === 'CTV') {
+      }
+
+      // CHỈ CTV VÀ KHÁC MỚI BẮT BUỘC CHỌN PHƯƠNG TIỆN
+      if (selectedRole === 'CTV' || selectedRole === 'Khác') {
         const checkedVehicle = document.querySelector('input[name="phuongTien"]:checked');
         if (!checkedVehicle) {
-          Swal.fire('Thiếu thông tin CTV', 'Vui lòng chọn phương tiện bạn sử dụng (Xe máy, Xe bus...)!', 'warning');
+          Swal.fire('Thiếu thông tin', 'Vui lòng chọn phương tiện bạn sử dụng (Xe máy, Đi cùng bạn, Xe bus...)!', 'warning');
           return;
         }
         phuongTienVal = checkedVehicle.value;
+      }
 
-        noiOVal = trimTrailingSpaces(document.getElementById('noiO').value);
-        if (!noiOVal) {
-          Swal.fire('Thiếu thông tin CTV', 'Vui lòng nhập Phường nơi bạn đang ở hiện tại!', 'warning');
-          document.getElementById('noiO').focus();
-          return;
-        }
+      // CHỈ HƯỚNG DẪN VIÊN MỚI LẤY MÃ SỐ THẺ HDV
+      if (selectedRole === 'Hướng dẫn viên') {
+        maTheHDVVal = trimTrailingSpaces(document.getElementById('maTheHDV').value);
       }
 
       const last4 = phone.slice(-4);
@@ -1558,7 +1238,6 @@
       try {
         let frontUrl = "";
         let backUrl = "";
-        // Chỉ tải lên ImgBB khi có chụp/tải ảnh mới, nếu dùng lại PDF cũ thì bỏ qua
         if (frontCroppedDataUrl) {
           frontUrl = await uploadToImgBB(frontCroppedDataUrl, `CCCD_Front_${last4}`);
         }
@@ -1577,7 +1256,7 @@
           viTri: finalRole,
           phuongTien: phuongTienVal,
           noiO: noiOVal,
-          maTheHDV: trimTrailingSpaces(document.getElementById('maTheHDV').value),
+          maTheHDV: maTheHDVVal,
           nganHang: trimTrailingSpaces(document.getElementById('nganHang').value),
           soTaiKhoan: trimTrailingSpaces(document.getElementById('soTaiKhoan').value),
           chuTaiKhoan: chuTkClean,
@@ -1621,7 +1300,7 @@
       }
     });
 
-    // --- TRA CỨU MÃ NHÂN SỰ (BẢO MẬT: CHỈ HIỆN ĐÃ CÓ / ĐANG THIẾU) ---
+    // --- TRA CỨU MÃ NHÂN SỰ ---
     async function openLookupModal() {
       const { value: phone } = await Swal.fire({
         title: 'Tra cứu thông tin nhân sự',
